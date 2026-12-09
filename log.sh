@@ -39,18 +39,12 @@ commit_posts () {
 
 generate_site () {
     echo "Generating site"
-    python chisel.py
-}
-
-copy_static_files () {
-    echo "Copying static files"
-    cp -r ./static/ ./www/static/
-    mkdir -p ./www/css/ && cp ./theme/theme.css ./www/css/
+    uv run chisel.py
 }
 
 push_to_ghp () {
     echo "Pushing site to GitHub Pages"
-    ghp-import -n -c "k.jcbsn.dk" -m "Site updated :rocket:" -p ./www/
+    uv run ghp-import -n -c "k.jcbsn.dk" -m "Site updated :rocket:" -p ./www/
 }
 
 # Flow
@@ -59,7 +53,6 @@ if [[ "$INPUT" == "-"* ]]; then
         echo "Pushing site to GitHub Pages with [a]ll changes"
         commit_posts
         generate_site
-        copy_static_files
         push_to_ghp
         EXITCODE="1"
     fi
@@ -71,7 +64,7 @@ if [[ "$INPUT" == "-"* ]]; then
     fi
     if [[ "$INPUT" == *"n"* ]]; then
         echo "Creating [n]ew log entry (opens in Code)"
-        python new_post.py
+        uv run new_post.py
         EXITCODE="1"
     fi
     if [[ "$INPUT" == *"p"* ]]; then
@@ -85,7 +78,6 @@ if [[ "$INPUT" == "-"* ]]; then
         echo "Generating site with [t]heme changes"
         commit_posts
         generate_site
-        copy_static_files
         EXITCODE="1"
     fi
     if [[ "$EXITCODE" != "1" ]]; then

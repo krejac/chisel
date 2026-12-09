@@ -6,8 +6,7 @@
 # Requires:
 # jinja2, markdown
 
-from collections.abc import Mapping
-import sys, time, os
+import sys, time, os, shutil
 import jinja2, markdown
 from functools import cmp_to_key
 
@@ -16,6 +15,7 @@ SOURCE = "./posts/" #end with slash
 DESTINATION = "./www/" #end with slash
 HOME_SHOW = 5 #numer of entries to show on homepage
 TEMPLATE_PATH = "./theme/"
+STATIC_PATH = "./static/"
 TEMPLATE_OPTIONS = {}
 TEMPLATES = {
     'home': "home.html",
@@ -23,7 +23,6 @@ TEMPLATES = {
     'archive': "archive.html",
     'colophon': "colophon.html",
     'marathon': "marathon.html",
-    'wishlist': "wishlist.html",
     '404': "404.html",
     'cv': "cv.html",
 }
@@ -53,7 +52,7 @@ def get_tree(source):
         for name in fs:
             if name[0] == ".": continue
             path = os.path.join(root, name)
-            f = open(path, "r")
+            f = open(path, "r", encoding="utf-8")
             title = f.readline().strip('\n\t')
             date = time.strptime(f.readline().strip(), ENTRY_TIME_FORMAT)
             year, month, day = date[:3]
@@ -83,7 +82,7 @@ def write_file(url, data):
     dirs = os.path.dirname(path)
     if not os.path.isdir(dirs):
         os.makedirs(dirs)
-    file = open(path, "w")
+    file = open(path, "w", encoding="utf-8")
     file.write(data)
     file.close()
 
@@ -132,6 +131,9 @@ def generate_404(f, e):
 
 def main():
     print("Chiseling...");
+    # Start from an empty output folder, so deleted posts don't linger in the build
+    if os.path.isdir(DESTINATION):
+        shutil.rmtree(DESTINATION)
     print("\tReading files...", end="");
     files = sorted(get_tree(SOURCE), key=cmp_to_key(compare_entries))
     env = jinja2.Environment(loader=jinja2.FileSystemLoader(TEMPLATE_PATH), **TEMPLATE_OPTIONS)
@@ -139,6 +141,11 @@ def main():
     print("\tRunning steps...");
     for step in STEPS:
         step(files, env)
+    print("\tCopying static files...", end="")
+    shutil.copytree(STATIC_PATH, DESTINATION + "static/")
+    os.makedirs(DESTINATION + "css/", exist_ok=True)
+    shutil.copy(TEMPLATE_PATH + "theme.css", DESTINATION + "css/")
+    print("done.")
     print("\tdone.")
     print("done.")
 

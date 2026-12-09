@@ -26,4 +26,6 @@ Is generally inserted with either standard markdown syntax (page width) or html 
 
 ## Publishing
 
-Out of scope. But you can host the generated content on any webserver since the output is static html.
+`./log.sh -p` commits posts, rebuilds the site and pushes `www/` to the `gh-pages` branch (served as k.jcbsn.dk). Run `./log.sh` with no arguments for the other options.
+
+The build always starts from an empty `www/` and copies `static/` and `theme/theme.css` into it.
