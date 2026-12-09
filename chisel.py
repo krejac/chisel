@@ -8,12 +8,18 @@
 
 import sys, time, os, shutil
 import jinja2, markdown
+import re, html
+from datetime import datetime
+from zoneinfo import ZoneInfo
 from functools import cmp_to_key
 
 #Settings
 SOURCE = "./posts/" #end with slash
 DESTINATION = "./www/" #end with slash
 HOME_SHOW = 5 #numer of entries to show on homepage
+FEED_SHOW = 20 #number of entries in the Atom feed
+SITE_URL = "https://k.jcbsn.dk" #no trailing slash; used for absolute links in the feed
+TIMEZONE = ZoneInfo("Europe/Copenhagen")
 TEMPLATE_PATH = "./theme/"
 STATIC_PATH = "./static/"
 TEMPLATE_OPTIONS = {}
@@ -25,6 +31,7 @@ TEMPLATES = {
     'marathon': "marathon.html",
     '404': "404.html",
     'cv': "cv.html",
+    'feed': "feed.xml",
 }
 # Danish month names, hard-coded so the build doesn't depend on installed system locales
 MONTHS = ["januar", "februar", "marts", "april", "maj", "juni",
@@ -62,6 +69,7 @@ def get_tree(source):
                 'content': FORMAT(''.join(f.readlines()[1:])),
                 'url': '/'.join([str(year), "%.2d" % month, "%.2d" % day, os.path.splitext(name)[0] + ".html"]),
                 'pretty_date': pretty_date(date),
+                'iso_date': datetime(*date[:3], tzinfo=TIMEZONE).isoformat(),
                 'date': date,
                 'year': year,
                 'month': month,
@@ -129,6 +137,18 @@ def generate_404(f, e):
     template = e.get_template(TEMPLATES['404'])
     write_file("404" + ".html", template.render(entries=f))
 
+def absolute_urls(html):
+    """Make root-relative links and images absolute, so they work in feed readers"""
+    return re.sub(r'(href|src)="/(?!/)', r'\1="' + SITE_URL + '/', html)
+
+@step
+def generate_feed(f, e):
+    """Generate Atom feed"""
+    template = e.get_template(TEMPLATES['feed'])
+    entries = f[:FEED_SHOW]
+    write_file("feed.xml", template.render(entries=entries, site_url=SITE_URL,
+                                           updated=entries[0]['iso_date'] if entries else ""))
+
 def main():
     print("Chiseling...");
     # Start from an empty output folder, so deleted posts don't linger in the build
@@ -137,6 +157,8 @@ def main():
     print("\tReading files...", end="");
     files = sorted(get_tree(SOURCE), key=cmp_to_key(compare_entries))
     env = jinja2.Environment(loader=jinja2.FileSystemLoader(TEMPLATE_PATH), **TEMPLATE_OPTIONS)
+    env.filters['absolute_urls'] = absolute_urls
+    env.filters['unescape'] = html.unescape
     print("done.")
     print("\tRunning steps...");
     for step in STEPS:

@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom" xml:lang="da">
+  <title>Kresten Jacobsen – log</title>
+  <subtitle>Log ajourført af Kresten Jacobsen.</subtitle>
+  <link href="{{ site_url }}/" rel="alternate" type="text/html"/>
+  <link href="{{ site_url }}/feed.xml" rel="self" type="application/atom+xml"/>
+  <id>{{ site_url }}/</id>
+  <updated>{{ updated }}</updated>
+  <author><name>Kresten Jacobsen</name></author>
+  {%- for entry in entries %}
+  <entry>
+    <title>{{ entry.title|unescape|e }}</title>
+    <link href="{{ site_url }}/{{ entry.url }}" rel="alternate" type="text/html"/>
+    <id>{{ site_url }}/{{ entry.url }}</id>
+    <published>{{ entry.iso_date }}</published>
+    <updated>{{ entry.iso_date }}</updated>
+    <content type="html">{{ entry.content|absolute_urls|e }}</content>
+  </entry>
+  {%- endfor %}
+</feed>
