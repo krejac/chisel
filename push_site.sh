@@ -1,10 +1,6 @@
 #!/bin/bash
 
 echo ""
-echo "Activating Python environment"
-source ./venv/bin/activate
-
-echo ""
 echo "**************************"
 echo ""
 echo "Comitting raw post(s) to git (master-branch)"
@@ -18,7 +14,7 @@ echo "**************************"
 echo ""
 echo "(Re-)generating site ..."
 echo ""
-python chisel.py
+uv run chisel.py
 
 echo ""
 echo "**************************"
@@ -33,11 +29,5 @@ echo "**************************"
 echo ""
 echo "Updating gh-pages ..."
 echo ""
-ghp-import -n -c "log.logiskhave.dk" -m "Site updated :rocket:" -p ./www/
+uv run ghp-import -n -c "log.logiskhave.dk" -m "Site updated :rocket:" -p ./www/
 
-echo ""
-echo "**************************"
-echo ""
-echo "Deactivating Python environment"
-echo ""
-deactivate

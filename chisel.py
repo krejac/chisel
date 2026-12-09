@@ -10,7 +10,6 @@ from collections.abc import Mapping
 import sys, time, os
 import jinja2, markdown
 from functools import cmp_to_key
-import locale
 
 #Settings
 SOURCE = "./posts/" #end with slash
@@ -28,9 +27,10 @@ TEMPLATES = {
     '404': "404.html",
     'cv': "cv.html",
 }
-# Set locale to preferred language (e.g. "en_US.UFT-8" or "da_DK.UTF-8")
-locale.setlocale(locale.LC_TIME, "da_DK.UTF-8")
-TIME_FORMAT = "%B %d, %Y"
+# Danish month names, hard-coded so the build doesn't depend on installed system locales
+MONTHS = ["januar", "februar", "marts", "april", "maj", "juni",
+          "juli", "august", "september", "oktober", "november", "december"]
+pretty_date = lambda d: "%s %.2d, %d" % (MONTHS[d.tm_mon - 1], d.tm_mday, d.tm_year)
 ENTRY_TIME_FORMAT = "%d-%m-%Y"
 #FORMAT should be a callable that takes in text
 #and returns formatted text
@@ -62,7 +62,7 @@ def get_tree(source):
                 'epoch': time.mktime(date),
                 'content': FORMAT(''.join(f.readlines()[1:])),
                 'url': '/'.join([str(year), "%.2d" % month, "%.2d" % day, os.path.splitext(name)[0] + ".html"]),
-                'pretty_date': time.strftime(TIME_FORMAT, date),
+                'pretty_date': pretty_date(date),
                 'date': date,
                 'year': year,
                 'month': month,

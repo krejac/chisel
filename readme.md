@@ -3,20 +3,7 @@ A static site generator by [dz](https://github.com/dz/chisel), enhanced by [ckun
 
 ## Prerequisites
 
-Clone this repository.
-
-### Python
-
-Working on Python version 2.7.13. NOT working on python3 (regrettably).
-
-### Pip
-Jinja2, Markdown and PyRSS2Gen (and their dependencies):
-
-    pip install jinja2 markdown PyRSS2Gen
-
-or (to weed out breaking versions):
-
-    pip install -r requirements.txt
+[uv](https://docs.astral.sh/uv/) (`sudo pacman -S uv`, or see the uv docs). uv installs the right Python version and the dependencies (Jinja2, Markdown) automatically on first run.
 
 # Usage
 
@@ -35,7 +22,7 @@ Is generally inserted with either standard markdown syntax (page width) or html 
 
 ## Generating
 
-    python chisel.py
+    uv run chisel.py
 
 ## Publishing
 
