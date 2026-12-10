@@ -62,11 +62,13 @@ def get_tree(source):
             f = open(path, "r", encoding="utf-8")
             title = f.readline().strip('\n\t')
             date = time.strptime(f.readline().strip(), ENTRY_TIME_FORMAT)
+            link = f.readline().strip() # optional external link; blank for ordinary posts
             year, month, day = date[:3]
             files.append({
                 'title': title,
+                'link': link,
                 'epoch': time.mktime(date),
-                'content': FORMAT(''.join(f.readlines()[1:])),
+                'content': FORMAT(f.read()),
                 'url': '/'.join([str(year), "%.2d" % month, "%.2d" % day, os.path.splitext(name)[0] + ".html"]),
                 'pretty_date': pretty_date(date),
                 'iso_date': datetime(*date[:3], tzinfo=TIMEZONE).isoformat(),
