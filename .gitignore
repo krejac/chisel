@@ -8,3 +8,9 @@ venv/
 
 #chisel
 www/
+
+# Fetched from Pinboard on every build (pinboard.py)
+posts/pinboard/
+
+# Pinboard API token (pinboard.py)
+.pinboard-token

@@ -38,6 +38,8 @@ commit_posts () {
 }
 
 generate_site () {
+    echo "Fetching links from Pinboard"
+    uv run pinboard.py logit
     echo "Generating site"
     uv run chisel.py
 }

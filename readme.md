@@ -14,6 +14,13 @@ Posts starts with four required lines. The first is the posts name, the second t
 
 The content of the post should be from the fifth line on.
 
+### Links from Pinboard
+`uv run pinboard.py TAG` turns your public Pinboard bookmarks with that tag into linked posts in `posts/pinboard/`. Each post takes its title, link and date (the day it was saved, Copenhagen time) from the bookmark, and its body from the bookmark's notes. Private bookmarks and bookmarks marked "to read" are left out.
+
+The script uses the Pinboard API, which returns every bookmark with the tag. It needs your API token (from pinboard.in/settings/password, in the form `username:HEX`), either in the `PINBOARD_TOKEN` environment variable or in the file `.pinboard-token` in this folder. Git ignores that file. GitHub Actions reads the token from the repository secret `PINBOARD_TOKEN`. Pinboard allows fetching the full list only once every 5 minutes.
+
+The script deletes and rewrites `posts/pinboard/` on every run. Edit bookmarks on pinboard.in, not in that folder.
+
 ### Pages
 Pages are written in a mix of HTML and Jinja.
 
@@ -26,6 +33,10 @@ Is generally inserted with either standard markdown syntax (page width) or html 
 
 ## Publishing
 
-`./log.sh -p` commits posts, rebuilds the site and pushes `www/` to the `gh-pages` branch (served as k.jcbsn.dk). Run `./log.sh` with no arguments for the other options.
+GitHub Actions (`.github/workflows/publish.yml`) fetches the Pinboard links, rebuilds the site and pushes `www/` to the `gh-pages` branch (served as k.jcbsn.dk). It runs on every push to master, every hour, and by hand from the Actions tab. It publishes only when the built site differs from the live one.
+
+`./log.sh -p` does the same from your own machine, after committing posts, theme and static files. Run `./log.sh` with no arguments for the other options.
+
+`posts/pinboard/` is not in git: every build fetches it fresh from Pinboard.
 
 The build always starts from an empty `www/` and copies `static/` and `theme/theme.css` into it.
