@@ -3,6 +3,8 @@ For ckunte.net log by Chyetanya Kunte.
 Edited for logiskhave.dk by Kresten Jacobsen.
 */
 @import url(https://fonts.googleapis.com/css?family=Lato:100,300,400,600,900,900italic|ABeeZee|Source+Sans+Pro|Source+Serif+Pro);
+/* Only the φ glyph from Noto Serif, for the permalink on linked posts */
+@import url(https://fonts.googleapis.com/css2?family=Noto+Serif:wght@700&text=%CF%86);
 sup {
     font:
         11px/11px Lato,
@@ -224,6 +226,10 @@ p.list {
     color: #333;
     font-weight: 700;
     border: 0;
+}
+.post h2 a.permalink {
+    text-transform: none; /* keep the lowercase φ; the heading itself is uppercase */
+    font-family: "Noto Serif", serif; /* Source Serif Pro only has the closed form of φ */
 }
 .post h2 a:hover {
     border: 0;

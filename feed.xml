@@ -5,8 +5,17 @@
   <link href="https://k.jcbsn.dk/" rel="alternate" type="text/html"/>
   <link href="https://k.jcbsn.dk/feed.xml" rel="self" type="application/atom+xml"/>
   <id>https://k.jcbsn.dk/</id>
-  <updated>2019-10-03T00:00:00+02:00</updated>
+  <updated>2026-07-29T00:00:00+02:00</updated>
   <author><name>Kresten Jacobsen</name></author>
+  <entry>
+    <title>Anatomy of a Frontier Lab Agent Intrusion</title>
+    <link href="https://k.jcbsn.dk/2026/07/29/anatomy-of-a-frontier-lab-agent-intrusion.html" rel="alternate" type="text/html"/>
+    <id>https://k.jcbsn.dk/2026/07/29/anatomy-of-a-frontier-lab-agent-intrusion.html</id>
+    <published>2026-07-29T00:00:00+02:00</published>
+    <updated>2026-07-29T00:00:00+02:00</updated>
+    <content type="html">&lt;p&gt;To virksomheder, som begge drager fordel af hændelsen? &lt;/p&gt;
+&lt;p&gt;Hvis ikke de gør, hvorfor er tonen så så forsonende og hvorfor er der ingen sag?&lt;/p&gt;</content>
+  </entry>
   <entry>
     <title>Bornholm Rundt med Lasse</title>
     <link href="https://k.jcbsn.dk/2019/10/03/bornholm-rundt-med-lasse.html" rel="alternate" type="text/html"/>
@@ -986,61 +995,5 @@ content = headers + &#34;\r\n\r\n&#34; + body_of_email
 session.sendmail(GMAIL_USERNAME, recipient, content)
 &lt;/code&gt;&lt;/pre&gt;
 &lt;p&gt;Og da smtplib er implementeret i &lt;a href=&#34;http://omz-software.com/pythonista/&#34;&gt;Pythonista&lt;/a&gt;, burde ovenstående eksempel virke der også. :)&lt;/p&gt;</content>
-  </entry>
-  <entry>
-    <title>Konfikten i Syrien</title>
-    <link href="https://k.jcbsn.dk/2015/10/30/konflikten-i-syrien.html" rel="alternate" type="text/html"/>
-    <id>https://k.jcbsn.dk/2015/10/30/konflikten-i-syrien.html</id>
-    <published>2015-10-30T00:00:00+01:00</published>
-    <updated>2015-10-30T00:00:00+01:00</updated>
-    <content type="html">&lt;p&gt;&lt;strong&gt;&lt;a href=&#34;http://en.wikipedia.org/wiki/Wikipedia:Too_long;_didn&#39;t_read&#34;&gt;TL;DR&lt;/a&gt;&lt;/strong&gt; -- For at kunne svare på spørgsmålet &#34;hvad flygter de fra?&#34; har jeg læst lidt op på baggrunden for konflikten i Syrien. Ikke overraskende, er der flere ting der gør sig gældende, men lidt overraskende - for mig ihvertfald - er menneskeskabte klimaforandringer formodentligt een af de helt store katalysatorer (hvilket nedenstående - ellers rigtig fine - video udelader).&lt;/p&gt;
-&lt;p&gt;https://www.youtube.com/watch?v=RvOnXh3NN9w&lt;/p&gt;
-&lt;p&gt;I meget tørre egne skal der ofte kun en gnist til at sætte store områder i flammer. Gnister opstår hele tiden - også i Danmark - men hvorfor breder det sig så nogle gange så voldsomt som det har gjort i Syrien? Herunder er de fire hovedpunkter jeg fandt frem til.&lt;/p&gt;
-&lt;ol&gt;
-&lt;li&gt;
-&lt;p&gt;&lt;a href=&#34;https://en.wikipedia.org/wiki/Syrian_Civil_War#Assad_government&#34;&gt;Diktatur med glimt af håb&lt;/a&gt;
-    &lt;em&gt;&lt;a href=&#34;http://en.wikipedia.org/wiki/Wikipedia:Too_long;_didn&#39;t_read&#34;&gt;TL;DR&lt;/a&gt;&lt;/em&gt; -- Syrien er et halvgammelt diktatur, men da far-Assad døde og overdrog magten til søn-Assad så mange et glimt af håb for en demokratisk fremtid.&lt;/p&gt;
-&lt;/li&gt;
-&lt;li&gt;
-&lt;p&gt;&lt;a href=&#34;https://en.wikipedia.org/wiki/Syrian_Civil_War#Demographics&#34;&gt;Divers demografi&lt;/a&gt;
-    &lt;em&gt;&lt;a href=&#34;http://en.wikipedia.org/wiki/Wikipedia:Too_long;_didn&#39;t_read&#34;&gt;TL;DR&lt;/a&gt;&lt;/em&gt; -- Syrien består, som mange andre arabiske lande, af en blanding af religioner og - nogen gange endnu værre - afarter af samme religion med historisk had / misundelse / you-name-it til hinanden. Nogen grupper er sure fordi de bliver forfordelt (se også næste punkt) og andre er sure over den måde &#34;de andre&#34; lever på.&lt;/p&gt;
-&lt;/li&gt;
-&lt;li&gt;
-&lt;p&gt;&lt;a href=&#34;https://en.wikipedia.org/wiki/Syrian_Civil_War#Socio-economics&#34;&gt;Kløft mellem rig og fattig&lt;/a&gt;
-    &lt;em&gt;&lt;a href=&#34;http://en.wikipedia.org/wiki/Wikipedia:Too_long;_didn&#39;t_read&#34;&gt;TL;DR&lt;/a&gt;&lt;/em&gt; -- Forskellen mellem rig og fattig har historisk set ikke været det store issue i diktatorstaten, men da markedskræfter blev &#34;sluppet løs&#34; i slutningen af sidste århundrede blev Syrien skævvredet. Grunden til at &#34;sluppet løs&#34; er i citationstegn er at Assad-regimet kraftigt favoriserede sine egne. Derudover var der i årene op til 2011 også et større indtog af flygninge fra Irak (i størrelsesordenen ~1,5 millioner), som også har skulle håndteres - på bekostning af de fattigste.&lt;/p&gt;
-&lt;/li&gt;
-&lt;li&gt;
-&lt;p&gt;&lt;a href=&#34;http://www.nytimes.com/2015/03/03/science/earth/study-links-syria-conflict-to-drought-caused-by-climate-change.html&#34;&gt;Tørke&lt;/a&gt;.
-    &lt;em&gt;&lt;a href=&#34;http://en.wikipedia.org/wiki/Wikipedia:Too_long;_didn&#39;t_read&#34;&gt;TL;DR&lt;/a&gt;&lt;/em&gt; -- En kæmpe tørke forårsaget af den globale opvarmning, der strakte sig fra 2007 til 2009, drev de fattigste fra hus og hjem og mod byerne, hvor utilfredsheden med Assad steg. Assad gjorde nemlig det at han sikrede sine støtter alle de gode brønde og efterlod store dele af befolkningen uden vand og dermed uden mulighed for at forsørge sig selv. Og det var på dén baggrund gnisten blev slået. Selve gnisten var nogle fordrevede drenge, som blev fænglset og tævet af politiet for at lave &lt;a href=&#34;http://www.npr.org/2012/03/16/148719850/revisiting-the-spark-that-kindled-the-syrian-uprising&#34;&gt;politisk grafitti på en væg i Daraa&lt;/a&gt;.&lt;/p&gt;
-&lt;/li&gt;
-&lt;/ol&gt;
-&lt;p&gt;Intet af dette er dog alene nok til starte en borgerkrig, tror jeg. Men kombinationen af ovenstående er såmend nok mere end rigeligt... Dog synes jeg at pkt. 4 skiller sig ud ved, at det hverken er kulturelt, religiøst, territorielt eller andet som vi normalt forbinder med at starte krige. Det er simpelthen en udmøntning af et globalt problem, som bliver sjoflet på det groveste.&lt;/p&gt;
-&lt;p&gt;Derudover er krig ikke normalt det vi forbinder med en konsekvens af global opvarmning; men det kan vi nok lige så godt vende os til. For i takt med at flere og flere områder bliver forvandlet til ørken vil flere og flere være tvunget til at presse sig sammen, der hvor der er vand og mad at finde - typisk i byerne. Og mange mennesker med store forskelle i levestandard på meget lidt plads er en krudttønde - og &lt;em&gt;så&lt;/em&gt; mangler der bare en gnist.&lt;/p&gt;
-&lt;hr /&gt;
-&lt;p&gt;Der vil sikkert ikke opstå krige i &#34;vores&#34; del af verdenen. Vi får det endda nok lidt køligere i Danmark som følge af den globale opvarmning. Vi skal måske udbygge vores kloaknet, så det kan håndtere den ekstra vandmængde vi får og lave noget kystsikring rundt omkring til de forhøjede vandstande, der kommer over tid. Men derudover er konsekvenserne minimale. Næppe noget så voldsomt som en borgerkrig.&lt;/p&gt;
-&lt;p&gt;Men vi kan ikke lukke øjnene for det, der sker andre steder; for i kølvandet på krige vil der uværgeligt komme flygtninge, som vi i.flg. Genevé-konventionen SKAL tage (for slet ikke at tale om det moralske ansvar vi har) og dét lægger et pres på vores samfund. I de kommende år vil befolkninger flygte - ikke kun fra krige - men også fra uholdbare levevilkår og det vil lægge et pres på Europa, som jeg kun ser kan tage to veje.&lt;/p&gt;
-&lt;ol&gt;
-&lt;li&gt;Vi kan lukke grænserne for de mennesker, der søger herind. Det vil betyde at tusinder, hvis ikke millioner, vil dø på tærsklen til Europa - sammen med vores menneskelighed. Eneste overlevende er den europæiske bekvemmelighed.&lt;/li&gt;
-&lt;li&gt;Vi kan åbne grænserne og tage imod de fordrevede og acceptere, at vi allesammen bliver &lt;em&gt;lidt&lt;/em&gt; mindre rige end vi er nu.&lt;sup id=&#34;fnref:2&#34;&gt;&lt;a class=&#34;footnote-ref&#34; href=&#34;#fn:2&#34;&gt;1&lt;/a&gt;&lt;/sup&gt;&lt;/li&gt;
-&lt;/ol&gt;
-&lt;p&gt;Mulighed nr. 1 er forfærdelig - og jeg kan ikke holde ud, at vi som samfund skulle vælge den løsning, men stærke kræfter arbejder desværre i den retning.&lt;/p&gt;
-&lt;p&gt;Mulighed nr. 2 er heller ikke nødvendigvis rar for alle og vil &lt;em&gt;måske&lt;/em&gt; betyde et mindre fald i levestandard over en kortere årrække. Men I det lange løb, vil der nok nærmere være tale om en gevinst (for hvem skal betale for &lt;a href=&#34;http://ec.europa.eu/eurostat/statistics-explained/index.php/File:Increase_in_the_share_of_the_population_aged_65_years_or_over_between_2004_and_2014_(percentage_points)_YB15.png&#34;&gt;EUs aldrende befolkning&lt;/a&gt;, når de går på pension).&lt;/p&gt;
-&lt;p&gt;Alternativet er, at vi gør noget ved roden til problemet - og den globale opvarmning &lt;em&gt;er&lt;/em&gt; vores skyld. Vi bliver nødt til at tage ansvar og sørge for at udviklingen vender. Kun på den måde kan vi bremse problemet. Men det kræver, at vi handler. Jeg siger åbn grænserne for flytgningene og sæt klimaambitionerne op. Meget op.&lt;/p&gt;
-&lt;p&gt;&lt;em&gt;Kilder:&lt;/em&gt;&lt;/p&gt;
-&lt;ul&gt;
-&lt;li&gt;&lt;em&gt;&lt;a href=&#34;http://yearsoflivingdangerously.tumblr.com/post/86898140738/this-comic-was-produced-in-partnership-by-years-of&#34;&gt;Years of Living Dangerously &lt;/a&gt;&lt;/em&gt;&lt;/li&gt;
-&lt;li&gt;&lt;em&gt;&lt;a href=&#34;http://www.nytimes.com/2015/03/03/science/earth/study-links-syria-conflict-to-drought-caused-by-climate-change.html&#34;&gt;New York Times - Researchers Link Syrian Conflict to a Drought Made Worse by Climate Change&lt;/a&gt;&lt;/em&gt;&lt;/li&gt;
-&lt;li&gt;&lt;em&gt;&lt;a href=&#34;http://www.pnas.org/content/112/11/3241.abstract&#34;&gt;Proceedings og the National Academy of Sciences - Climate change in the Fertile Crescent and implications of the recent Syrian drought&lt;/a&gt;&lt;/em&gt;&lt;/li&gt;
-&lt;li&gt;&lt;em&gt;&lt;a href=&#34;https://en.wikipedia.org/wiki/Syrian_Civil_War&#34;&gt;Wikipedia - Syrian Civil War&lt;/a&gt;&lt;/em&gt;&lt;/li&gt;
-&lt;li&gt;&lt;em&gt;&lt;a href=&#34;http://ec.europa.eu/eurostat/statistics-explained/index.php/Population_structure_and_ageing&#34;&gt;EUROSTAT - Population structure and ageing&lt;/a&gt;&lt;/em&gt;&lt;/li&gt;
-&lt;/ul&gt;
-&lt;div class=&#34;footnote&#34;&gt;
-&lt;hr /&gt;
-&lt;ol&gt;
-&lt;li id=&#34;fn:2&#34;&gt;
-&lt;p&gt;&lt;a href=&#34;http://www.reuters.com/article/2014/12/01/us-europe-demographics-idUSKCN0JF1KA20141201&#34;&gt;Noget tyder dog på&lt;/a&gt; at EU får svært ved at klare sig uden tilførsel af arbejdskraft udefra, så det er måske egentligt meget godt - for EU og Danmark, altså)&amp;#160;&lt;a class=&#34;footnote-backref&#34; href=&#34;#fnref:2&#34; title=&#34;Jump back to footnote 1 in the text&#34;&gt;&amp;#8617;&lt;/a&gt;&lt;/p&gt;
-&lt;/li&gt;
-&lt;/ol&gt;
-&lt;/div&gt;</content>
   </entry>
 </feed>
