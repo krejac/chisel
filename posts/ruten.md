@@ -8,4 +8,4 @@ Ruten
 >
 > via [copenhagenmarathon.dk](http://www.copenhagenmarathon.dk/)
 
-<iframe width="640" height="360" src="http://www.youtube.com/embed/rNYTO0cOoOE" frameborder="0" allowfullscreen="allowfullscreen"></iframe>
+<iframe width="640" height="360" src="https://www.youtube-nocookie.com/embed/rNYTO0cOoOE" frameborder="0" allowfullscreen="allowfullscreen"></iframe>
