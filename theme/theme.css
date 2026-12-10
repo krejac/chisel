@@ -2,9 +2,8 @@
 For ckunte.net log by Chyetanya Kunte.
 Edited for logiskhave.dk by Kresten Jacobsen.
 */
-@import url(https://fonts.googleapis.com/css?family=Lato:100,300,400,600,900,900italic|ABeeZee|Source+Sans+Pro|Source+Serif+Pro);
-/* Only the φ glyph from Noto Serif, for the permalink on linked posts */
-@import url(https://fonts.googleapis.com/css2?family=Noto+Serif:wght@700&text=%CF%86);
+/* Fonts are served from this site, not Google Fonts, so visitors' browsers contact no one else */
+@import url(/static/fonts/fonts.css);
 sup {
     font:
         11px/11px Lato,
