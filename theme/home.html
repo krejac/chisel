@@ -5,7 +5,7 @@
         <p class="date">{{ entry.pretty_date }}</p>
         <h2>
             {% if "http" in entry.link %}
-                <a href="{{ entry.url }}" rel="bookmark" title="Permalink til {{ entry.title}}">&#966;</a> <a href="{{ entry.link }}" rel="bookmark" title="Eksternt Link">{{ entry.title }}</a>
+                <a class="permalink" href="{{ entry.url }}" rel="bookmark" title="Permalink til {{ entry.title}}">&#966;</a> &mdash; <a href="{{ entry.link }}" rel="bookmark" title="Eksternt Link">{{ entry.title }}</a>
             {% else %}
                 <a href="{{ entry.url }}" rel="bookmark" title="Permalink til {{ entry.title}}">{{ entry.title }}</a>
             {% endif %}
