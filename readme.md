@@ -35,7 +35,9 @@ Is generally inserted with either standard markdown syntax (page width) or html 
 
 GitHub Actions (`.github/workflows/publish.yml`) fetches the Pinboard links, rebuilds the site and pushes `www/` to the `gh-pages` branch (served as k.jcbsn.dk). It runs on every push to master, every hour, and by hand from the Actions tab. It publishes only when the built site differs from the live one.
 
-`./log.sh -p` does the same from your own machine, after committing posts, theme and static files. Run `./log.sh` with no arguments for the other options.
+`./log.sh -p` commits posts, theme and static files and pushes them, which starts the workflow; if there was nothing new to push, it starts the workflow directly. `./log.sh -g` also commits and pushes, and builds the site locally in `www/` for a look. Run `./log.sh` with no arguments for the other options.
+
+Pinboard lets the full list of bookmarks be fetched only once every 5 minutes. When a local build hits that limit, `pinboard.py` keeps the links from the last fetch; when the workflow hits it, it waits 5 minutes and tries once more.
 
 `posts/pinboard/` is not in git: every build fetches it fresh from Pinboard.
 

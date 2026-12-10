@@ -20,11 +20,11 @@ print_help () {
     echo "Syntax: log.sh [-agnpt] (choose one)"
     echo ""
     echo "Arguments: "
-    echo "-a Push site to GitHub Pages with all changes (includes -g, -p, and -t)"
-    echo "-g Generate site (new / changed entries)"
+    echo "-a Same as -p"
+    echo "-g Commit, push and generate the site locally in www/ (pushing also publishes)"
     echo "-n New post (opens in Code)"
-    echo "-p Push new / changed entries to GitHub Pages (includes -g)"
-    echo "-t Generate site with theme changes (includes -g)"
+    echo "-p Publish: commit and push; GitHub Actions builds and publishes the site"
+    echo "-t Same as -g"
     exit
 }
 
@@ -44,18 +44,24 @@ generate_site () {
     uv run chisel.py
 }
 
-push_to_ghp () {
-    echo "Pushing site to GitHub Pages"
-    uv run ghp-import -n -c "k.jcbsn.dk" -m "Site updated :rocket:" -p ./www/
+# Building and publishing happens in GitHub Actions (.github/workflows/publish.yml), which
+# runs on every push to master. Publishing from here as well would fetch from Pinboard twice
+# within five minutes, more often than Pinboard allows.
+publish () {
+    BEFORE=$(git rev-parse @{u} 2>/dev/null)
+    commit_posts
+    if [[ "$(git rev-parse @{u} 2>/dev/null)" == "$BEFORE" ]]; then
+        echo "Nothing new to push: starting the publish workflow on GitHub"
+        gh workflow run publish.yml
+    fi
+    echo "GitHub Actions publishes the site in a few minutes (follow it with: gh run watch)"
 }
 
 # Flow
 if [[ "$INPUT" == "-"* ]]; then
     if [[ "$INPUT" == *"a"* ]]; then
-        echo "Pushing site to GitHub Pages with [a]ll changes"
-        commit_posts
-        generate_site
-        push_to_ghp
+        echo "Publishing [a]ll changes"
+        publish
         EXITCODE="1"
     fi
     if [[ "$INPUT" == *"g"* ]]; then
@@ -70,10 +76,8 @@ if [[ "$INPUT" == "-"* ]]; then
         EXITCODE="1"
     fi
     if [[ "$INPUT" == *"p"* ]]; then
-        echo "[P]ushing new / changed entries to GitHub Pages"
-        commit_posts
-        generate_site
-        push_to_ghp
+        echo "[P]ublishing new / changed entries"
+        publish
         EXITCODE="1"
     fi
     if [[ "$INPUT" == *"t"* ]]; then

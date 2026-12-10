@@ -25,7 +25,15 @@ jobs:
       - uses: astral-sh/setup-uv@v10.4.2 # no floating major tag
 
       - name: Fetch links from Pinboard
-        run: uv run pinboard.py logit
+        # Exit code 75: Pinboard's five-minute limit on fetching the full list was hit
+        # (by another run, or a local build); wait it out and try once more
+        run: |
+          uv run pinboard.py logit || {
+            status=$?
+            [ "$status" -eq 75 ] || exit "$status"
+            sleep 300
+            uv run pinboard.py logit
+          }
         env:
           PINBOARD_TOKEN: ${{ secrets.PINBOARD_TOKEN }}
 

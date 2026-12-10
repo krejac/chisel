@@ -25,6 +25,7 @@ DESTINATION = POSTS + "pinboard/"
 TOKEN_FILE = os.path.join(os.path.dirname(os.path.abspath(__file__)), ".pinboard-token")
 TIMEZONE = ZoneInfo("Europe/Copenhagen") # from chisel.py
 ENTRY_TIME_FORMAT = "%d-%m-%Y" # from chisel.py
+RATE_LIMITED = 75 # exit code when Pinboard says "try again later"; the workflow retries on it
 
 def token():
     value = os.environ.get("PINBOARD_TOKEN", "").strip()
@@ -50,7 +51,9 @@ def fetch(tag):
             # Pinboard answers an invalid token with 500, not only 401
             sys.exit("Pinboard API error (HTTP %d): check the token in PINBOARD_TOKEN or .pinboard-token" % e.code)
         if e.code == 429:
-            sys.exit("Pinboard rate limit (HTTP 429): the full list may be fetched once every 5 minutes")
+            print("Pinboard rate limit (HTTP 429): the full list may be fetched once every 5 minutes. "
+                  "Keeping the links already in %s" % DESTINATION, file=sys.stderr)
+            sys.exit(RATE_LIMITED)
         sys.exit("Pinboard API error: HTTP %d" % e.code)
     except urllib.error.URLError as e:
         sys.exit("Could not reach Pinboard: %s" % e.reason)
